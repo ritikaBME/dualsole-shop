@@ -1,0 +1,128 @@
+// Version: 3.0.0
+type CartItem__1044444615 =
+  {
+    productId : ProductId__160010635;
+    quantity : Nat;
+    size : Nat;
+    snapshotPrice : Nat
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OldProductMap__1014773632 =
+  Map__605269027<ProductId__160010635, OldProduct__278484740>;
+type OldProduct__278484740 =
+  {
+    availableSizes : [Nat];
+    description : Text;
+    id : ProductId__160010635;
+    imageUrls : [Text];
+    inStock : Bool;
+    name : Text;
+    price : Nat;
+    shoeType : ShoeType__153197468;
+    theme : OldTheme__1047362838
+  };
+type OldTheme__1047362838 = {#Cutesy; #GothGhoul};
+type OrderId__197865225 = Nat;
+type OrderStatus__272730104 = {#Failed; #Paid; #Pending};
+type Order__141779993 =
+  {
+    createdAt : Timestamp__301639476;
+    customerPrincipal : UserId__158757552;
+    id : OrderId__197865225;
+    items : [CartItem__1044444615];
+    status : OrderStatus__272730104;
+    stripeSessionId : Text;
+    totalAmount : Nat
+  };
+type ProductId__160010635 = Nat;
+type Product__389207432 =
+  {
+    availableSizes : [Nat];
+    description : Text;
+    id : ProductId__160010635;
+    imageUrls : [Text];
+    inStock : Bool;
+    name : Text;
+    price : Nat;
+    shoeType : ShoeType__153197468;
+    theme : Theme__699251699
+  };
+type ShoeType__153197468 = {#Flat; #Heel};
+type StripeConfiguration__87721349 =
+  {allowedCountries : [Text]; secretKey : Text};
+type Theme__699251699 = {#Cutesy; #GothGhoul; #Y2KSpace};
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__301639476 = Time__900049286;
+type UserId__158757552 = Principal;
+type UserProfile__446616884 =
+  {displayName : Text; email : Text; registeredAt : Timestamp__301639476};
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor ({
+  in accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, {#admin; #guest; #user}>
+    };
+  in carts :
+    Map__605269027<UserId__158757552, List__415060402<CartItem__1044444615>>;
+  in nextOrderId : {var value : Nat};
+  in nextProductId : {var value : Nat};
+  in orders : Map__605269027<OrderId__197865225, Order__141779993>;
+  in products : OldProductMap__1014773632;
+  in stripeConfig :
+    {var value : ?{allowedCountries : [Text]; secretKey : Text}};
+  in userProfiles : Map__605269027<UserId__158757552, UserProfile__446616884>
+}, {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable carts :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<CartItem__1044444615>>;
+      var size : Nat__490723111
+    };
+  stable nextOrderId : {var value : Nat};
+  stable nextProductId : {var value : Nat};
+  stable orders :
+    {
+      var root : Node__46230540<OrderId__197865225, Order__141779993>;
+      var size : Nat__490723111
+    };
+  stable products :
+    {
+      var root : Node__46230540<ProductId__160010635, Product__389207432>;
+      var size : Nat__490723111
+    };
+  stable stripeConfig : {var value : ?StripeConfiguration__87721349};
+  stable userProfiles :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__446616884>;
+      var size : Nat__490723111
+    }
+}) ;

@@ -1,0 +1,25 @@
+{
+  "overview": "A dual-theme online shoe shop featuring goth/ghoul and cutesy collections with heels and flats. Customers register and sign in to browse, add items to their cart, and complete purchases through Stripe checkout.",
+  "features": [
+    "Dual-theme collections: Goth/Ghoul and Cutesy displayed as separate sections",
+    "Heels and flats in each collection with product detail pages",
+    "Customer sign-up and sign-in with persistent sessions",
+    "Shopping cart with size/quantity selection, line totals, and subtotal",
+    "Stripe checkout with payment confirmation and order summary",
+    "Product images via object-storage",
+    "Protected routes for authenticated customers only"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "shoes",
+    "e-commerce",
+    "goth",
+    "cutesy",
+    "fashion",
+    "shop",
+    "cart",
+    "stripe",
+    "authentication"
+  ],
+  "last_updated": "2026-04-23T10:55:57.570Z"
+}

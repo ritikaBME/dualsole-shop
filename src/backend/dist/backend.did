@@ -1,0 +1,136 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   displayName: text;
+   email: text;
+   registeredAt: Timestamp;
+ };
+type UserId = principal;
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type Theme = 
+ variant {
+   Cutesy;
+   GothGhoul;
+   Y2KSpace;
+ };
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type ShoeType = 
+ variant {
+   Flat;
+   Heel;
+ };
+type ProductId = nat;
+type Product = 
+ record {
+   availableSizes: vec nat;
+   description: text;
+   id: ProductId;
+   imageUrls: vec text;
+   inStock: bool;
+   name: text;
+   price: nat;
+   shoeType: ShoeType;
+   theme: Theme;
+ };
+type OrderStatus = 
+ variant {
+   Failed;
+   Paid;
+   Pending;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   customerPrincipal: UserId;
+   id: OrderId;
+   items: vec CartItem;
+   status: OrderStatus;
+   stripeSessionId: text;
+   totalAmount: nat;
+ };
+type CartItem = 
+ record {
+   productId: ProductId;
+   quantity: nat;
+   size: nat;
+   snapshotPrice: nat;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addProduct: (name: text, theme: Theme, shoeType: ShoeType, price: nat,
+   description: text, imageUrls: vec text, availableSizes: vec nat, inStock:
+   bool) -> (ProductId);
+  addToCart: (productId: ProductId, size: nat, quantity: nat) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  checkout: (successUrl: text, cancelUrl: text) -> (text);
+  clearCart: () -> ();
+  confirmPayment: (stripeSessionId: text) -> ();
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getCart: () -> (vec CartItem) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  getUserProfile: (user: UserId) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  listMyOrders: () -> (vec Order) query;
+  listProducts: () -> (vec Product) query;
+  listProductsByTheme: (theme: Theme) -> (vec Product) query;
+  removeFromCart: (productId: ProductId, size: nat) -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateCartItem: (productId: ProductId, size: nat, quantity: nat) -> ();
+  updateOrderStatus: (orderId: OrderId, status: OrderStatus) -> ();
+  updateProduct: (product: Product) -> ();
+}
